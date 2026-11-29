@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Californi (Californium — Cf - 98) | Họ Actini &amp; Phòng Thí Nghiệm 2D</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070b14',
+                        actinide: {
+                            DEFAULT: '#22d3ee',
+                            teal: '#2dd4bf',
+                            glow: '#67e8f9',
+                        },
+                        neutron: {
+                            DEFAULT: '#f59e0b',
+                            bright: '#fbbf24',
+                            warm: '#fcd34d',
+                        },
+                        radiant: {
+                            DEFAULT: '#a855f7',
+                            bright: '#c084fc',
+                        },
+                        slate: {
+                            850: '#101828',
+                            900: '#0c1322',
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Thẻ kính mờ đồng nhất giao diện nền tối sâu Obsidian / Slate */
+        .glass-panel {
+            background: rgba(12, 19, 34, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-panel-glow {
+            background: linear-gradient(155deg, rgba(34, 211, 238, 0.14), rgba(12, 19, 34, 0.92) 48%, rgba(245, 158, 11, 0.11));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(45, 212, 191, 0.34);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-actinide selection:text-slate-950">
+
+    <!-- 1. Thanh điều hướng dính (sticky) -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Huy hiệu nhận diện 98 Cf · Californium -->
+                <a href="#overview" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-actinide/30 via-actinide-teal/20 to-neutron/25 border border-actinide-teal/60 flex flex-col items-center justify-center shadow-[0_0_18px_rgba(34,211,238,0.34)] group-hover:border-neutron-bright transition-all">
+                        <span class="text-[10px] font-mono leading-none text-neutron-bright font-bold">98</span>
+                        <span class="text-base font-extrabold leading-tight text-white">Cf</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-actinide-glow via-actinide-teal to-neutron-bright block leading-none">
+                            98 Cf · Californium
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">Họ Actini • Chu kỳ 7 • Nguồn neutron</span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-actinide-glow hover:bg-slate-900/80 transition-all">Tổng quan</a>
+                    <a href="#atom" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-neutron-bright hover:bg-slate-900/80 transition-all">Mô hình nguyên tử</a>
+                    <a href="#lab" class="px-3 py-2 rounded-lg text-sm font-medium text-neutron-bright hover:text-white bg-neutron/15 border border-neutron-bright/35 transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-actinide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3h6"></path>
+                            <path d="M10 9V3"></path>
+                            <path d="M14 9V3"></path>
+                            <path d="M6.2 18.4 10 9h4l3.8 9.4A2 2 0 0 1 15.95 21H8.05a2 2 0 0 1-1.85-2.6Z"></path>
+                        </svg>
+                        <span>Phòng thí nghiệm</span>
+                    </a>
+                    <a href="#properties" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-actinide-glow hover:bg-slate-900/80 transition-all">Tính chất &amp; Ứng dụng</a>
+                </nav>
+
+                <!-- Huy hiệu trạng thái nhanh + nút Menu Mobile -->
+                <div class="flex items-center gap-2">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-actinide/10 text-actinide-glow border border-actinide-teal/35">
+                        <span class="w-2 h-2 rounded-full bg-neutron-bright animate-pulse"></span>
+                        Actinidi · Z = 98
+                    </span>
+
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 focus:outline-none" aria-label="Mở menu điều hướng">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" x2="20" y1="6" y2="6"></line>
+                            <line x1="4" x2="20" y1="12" y2="12"></line>
+                            <line x1="4" x2="20" y1="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-actinide-glow">Tổng quan</a>
+            <a href="#atom" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-neutron-bright">Mô hình nguyên tử</a>
+            <a href="#lab" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-neutron-bright hover:bg-slate-800">Phòng thí nghiệm</a>
+            <a href="#properties" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-actinide-glow">Tính chất &amp; Ứng dụng</a>
+        </div>
+    </header>
+
+    <!-- 2. Phần Tổng quan (#overview) -->
+    <section id="overview" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Quầng sáng nền lục lam actini & hổ phách neutron -->
+        <div class="absolute top-0 right-1/4 w-[520px] h-[520px] bg-actinide/14 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[440px] h-[440px] bg-neutron/12 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Lịch sử khám phá, đặc tính & đồng vị tiêu biểu -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-actinide-teal/40 text-actinide-glow text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(34,211,238,0.18)]">
+                        <span class="w-2 h-2 rounded-full bg-neutron-bright animate-pulse"></span>
+                        98 Cf — Californium · Họ Actini · Chu kỳ 7
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Californi <span class="text-transparent bg-clip-text bg-gradient-to-r from-actinide-glow via-actinide-teal to-neutron-bright">(Californium — Cf)</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-white">Californi</strong> (ký hiệu <strong class="text-actinide-glow font-mono">Cf</strong>, số hiệu nguyên tử <strong class="text-neutron-bright font-mono">98</strong>) là kim loại phóng xạ tổng hợp thuộc <strong class="text-white">họ Actini (Chu kỳ 7)</strong>, được tổng hợp lần đầu năm <strong class="text-white">1950</strong> tại <strong class="text-actinide-glow">Đại học California, Berkeley (UC Berkeley)</strong> bởi <strong class="text-white">Stanley G. Thompson</strong>, <strong class="text-white">Kenneth Street Jr.</strong>, <strong class="text-white">Albert Ghiorso</strong> và <strong class="text-white">Glenn T. Seaborg</strong> thông qua bắn phá bia curi-242 (<span class="font-mono text-actinide-glow">²⁴²Cm</span>) bằng hạt alpha (<span class="font-mono text-slate-200">⁴He</span>) trong máy gia tốc cyclotron — trong đó phản ứng <span class="font-mono text-neutron-bright">²⁴²Cm(α,n)²⁴⁵Cf</span> tạo ra đồng vị ban đầu được ghi nhận, còn <strong class="text-neutron-bright font-mono">²⁵²Cf</strong> (hình thành qua quá trình bắt neutron nhiều bước trong lò phản ứng) là nguồn neutron phân hạch tự phát chủ lực. Nguyên tố được đặt theo tên tiểu bang và trường <strong class="text-actinide-teal">California</strong>.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Californi có cấu hình electron <strong class="text-actinide-glow font-mono">[Rn] 5f¹⁰ 7s²</strong>, trạng thái oxi hóa bền nhất trong dung dịch nước là <strong class="text-neutron-bright font-mono">+3</strong> và cũng có thể xuất hiện ở trạng thái <span class="font-mono text-actinide-glow">+2</span> hoặc <span class="font-mono text-radiant-bright">+4</span> trong các điều kiện hóa học/rắn đặc thù. Đồng vị <strong class="text-neutron-bright font-mono">²⁵²Cf</strong> (<span class="font-mono text-slate-200">T₁/₂ ≈ 2.645 năm</span>) phân rã alpha khoảng <span class="font-mono text-actinide-glow">~96.91%</span> và phân hạch tự phát khoảng <span class="font-mono text-neutron-bright">~3.09%</span> (trung bình phát ra khoảng <span class="font-mono text-white">~3.76 neutron</span> trên mỗi lần phân hạch), trong khi <strong class="text-actinide-glow font-mono">²⁵¹Cf</strong> có chu kỳ bán rã dài hơn (<span class="font-mono text-slate-200">T₁/₂ ≈ 898 năm</span>).
+                    </p>
+
+                    <!-- 3 Thẻ nổi bật nhanh -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="glass-panel rounded-2xl p-4 hover:border-neutron-bright/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Đồng vị tiêu biểu ²⁵²Cf</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-neutron-bright">T₁/₂ ≈ 2.645 năm</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Phân hạch tự phát ~3.09%</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 hover:border-actinide-glow/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Khối lượng riêng &amp; Nóng chảy</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-actinide-glow">~15.1 g/cm³ • ~900 °C</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Độ âm điện ~1.3 (Pauling)</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 hover:border-actinide-teal/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Cấu hình &amp; Hóa trị</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-actinide-teal">[Rn] 5f¹⁰ 7s²</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Phổ biến +3 (có thể +2, +4)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ô nguyên tố chuẩn bảng tuần hoàn 98 Cf & Bảng 8 thông số lý - hóa -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel-glow rounded-3xl p-6 sm:p-7 shadow-[0_0_45px_rgba(34,211,238,0.18)] relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-actinide-glow via-actinide-teal to-neutron-bright"></div>
+
+                        <!-- Ô nguyên tố chuẩn bảng tuần hoàn 98 Cf -->
+                        <div class="flex items-center justify-between bg-obsidian/90 border border-actinide-teal/40 rounded-2xl p-5 mb-5 relative overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-gradient-to-tl from-actinide/25 via-actinide-teal/15 to-neutron/25 rounded-full blur-2xl"></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono font-bold text-neutron-bright">98</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-actinide/15 text-actinide-glow border border-actinide-teal/35">Actinidi (Kim loại phóng xạ)</span>
+                                </div>
+                                <span class="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-actinide-glow to-neutron-bright block my-1 drop-shadow-[0_0_16px_rgba(34,211,238,0.45)]">Cf</span>
+                                <span class="text-base font-bold text-white block">Californi</span>
+                                <span class="text-xs font-mono text-slate-400">Californium • [Rn] 5f¹⁰ 7s²</span>
+                            </div>
+                            <div class="text-right space-y-0.5 font-mono text-xs sm:text-sm text-slate-400 relative z-10">
+                                <div class="text-lg sm:text-xl font-bold text-white mb-1">~251 u</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>18</div>
+                                <div>32</div>
+                                <div class="text-actinide-glow font-bold">29</div>
+                                <div>8</div>
+                                <div class="text-neutron-bright font-bold">1</div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng 8 thông số lý - hóa trọng tâm -->
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-actinide-glow mb-2.5 flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                            8 Thông số lý – hóa trọng tâm
+                        </h3>
+
+                        <div class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">1. Số hiệu nguyên tử (Z)</span>
+                                <span class="font-mono text-xs font-bold text-neutron-bright text-right">98</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">2. Nguyên tử khối chuẩn</span>
+                                <span class="font-mono text-xs font-semibold text-actinide-glow text-right">~251 u (²⁵¹Cf: T₁/₂ ≈ 898 năm)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">3. Cấu hình electron</span>
+                                <span class="font-mono text-xs font-semibold text-actinide-teal text-right">[Rn] 5f¹⁰ 7s²</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">4. Đồng vị tiêu biểu</span>
+                                <span class="font-mono text-xs font-semibold text-white text-right">²⁵²Cf (T₁/₂ ≈ 2.645 năm; SF ~3.09%)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">5. Nhiệt độ nóng chảy</span>
+                                <span class="font-mono font-semibold text-neutron-bright text-right">~900 °C</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">6. Khối lượng riêng (ước tính)</span>
+                                <span class="font-mono text-xs font-semibold text-actinide-glow text-right">~15.1 g/cm³</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">7. Trạng thái oxi hóa phổ biến</span>
+                                <span class="font-mono text-xs font-semibold text-actinide-teal text-right">+3 (bền nhất), có thể +2, +4</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">8. Độ âm điện (Pauling)</span>
+                                <span class="font-mono text-xs font-semibold text-white text-right">~1.3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mô hình nguyên tử Bohr 2D tương tác (#atom) -->
+    <section id="atom" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-actinide-glow font-mono text-xs font-bold uppercase tracking-widest">Mô hình nguyên tử Bohr 2D tương tác</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Cấu Trúc Nguyên Tử Californi (<sup>252</sup>Cf) &amp; Phân Rã α</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Mô phỏng đồng vị <strong class="text-neutron-bright font-mono">²⁵²Cf</strong> gồm <strong class="text-rose-400">98 proton</strong>, <strong class="text-slate-300">154 neutron</strong> (số khối A = 252) và <strong class="text-actinide-glow">98 electron</strong> hiển thị trên 7 lớp vỏ: <span class="font-mono text-white">[2, 8, 18, 32, 29, 8, 1]</span> (kèm chú thích rõ về chiếm chỗ phân lớp <span class="font-mono text-actinide-teal">5f¹⁰ 7s²</span> trong trạng thái cơ bản). Nhấp trực tiếp lên vòng quỹ đạo hoặc chọn <span class="font-mono text-actinide-glow">Lớp 1</span> đến <span class="font-mono text-actinide-glow">Lớp 7</span> để quan sát chi tiết.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung Canvas mô phỏng nguyên tử 2D -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="atom-canvas-wrapper" class="w-full aspect-square max-h-[510px] mx-auto relative">
+                        <canvas id="atomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+
+                        <!-- Nhãn trạng thái hạt nhân & lớp vỏ trên góc Canvas -->
+                        <div class="absolute top-3 left-3 right-3 sm:right-auto bg-obsidian/90 backdrop-blur border border-actinide-teal/35 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="font-bold text-actinide-glow" id="cf-atom-title">Hạt nhân ²⁵²Cf (98 p⁺, 154 n⁰) • 98 e⁻</div>
+                            <div class="text-slate-300 mt-0.5" id="cf-atom-sub">7 lớp vỏ: [2, 8, 18, 32, 29, 8, 1] • Cấu hình [Rn] 5f¹⁰ 7s²</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển: Tạm dừng/Tiếp tục, Tốc độ quay, Đặt lại & Phân rã α -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="toggleCfAtomBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <svg id="cf-play-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="6" y="4" width="4" height="16"></rect>
+                                        <rect x="14" y="4" width="4" height="16"></rect>
+                                    </svg>
+                                    <span id="cf-play-label">Tạm dừng quay</span>
+                                </button>
+                                <button id="resetCf252Btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                                        <path d="M3 3v5h5"></path>
+                                    </svg>
+                                    <span>Đặt lại về ²⁵²Cf</span>
+                                </button>
+                            </div>
+
+                            <!-- Thanh trượt điều chỉnh tốc độ quay (0.2x đến 2.5x) -->
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <label for="cfSpeedSlider" class="font-medium">Tốc độ quay:</label>
+                                <input id="cfSpeedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 sm:w-24 accent-actinide cursor-pointer">
+                                <span id="cfSpeedText" class="font-mono text-actinide-glow w-8">1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- Nút kích hoạt mô phỏng Phân rã α (252Cf -> 248Cm + α) -->
+                        <button id="emitCfAlphaBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-actinide-glow via-actinide-teal to-neutron-bright hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_22px_rgba(34,211,238,0.32)]">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <span>Mô phỏng phân rã α (²⁵²Cf → ²⁴⁸Cm + α ~6.12 MeV)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông số hạt nhân & 7 lớp vỏ tương tác (Lớp 1 đến Lớp 7) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-actinide-glow to-neutron-bright"></span>
+                                <span id="cf-nucleus-heading">Hạt nhân ²⁵²Cf</span>
+                            </h3>
+                            <span id="cf-nucleus-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-actinide/15 text-actinide-glow border border-actinide-teal/35">Z = 98 • N = 154 • A = 252</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-rose-500/20">
+                                <div class="text-xs text-slate-400">Số Proton (p⁺)</div>
+                                <div id="cf-proton-val" class="text-2xl font-mono font-bold text-rose-400 mt-0.5">98</div>
+                                <div id="cf-proton-sub" class="text-[11px] text-slate-500">Điện tích hạt nhân +98</div>
+                            </div>
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Số Neutron (n⁰)</div>
+                                <div id="cf-neutron-val" class="text-2xl font-mono font-bold text-slate-200 mt-0.5">154</div>
+                                <div id="cf-neutron-sub" class="text-[11px] text-slate-500">Số khối A = 252</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 7 lớp vỏ tương tác (Lớp 1 đến Lớp 7) -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white">7 Lớp Vỏ Electron [2, 8, 18, 32, 29, 8, 1]</h3>
+                            <span class="text-xs text-slate-400">Nhấp chọn lớp</span>
+                        </div>
+                        <div id="cf-shell-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <!-- Render tự động bằng JS -->
+                        </div>
+
+                        <!-- Thông tin chi tiết lớp vỏ, năng lượng/phân lớp & 5f¹⁰ 7s² -->
+                        <div id="cf-shell-info" class="mt-4 p-3.5 rounded-xl bg-obsidian/90 border border-actinide-teal/30 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-actinide-glow block mb-1">Lớp 5 (O • Phân lớp actini 5f) — 29 electron [hiển thị lớp vỏ]:</strong>
+                            Trong mô hình phân bố theo lớp vỏ chuẩn [2, 8, 18, 32, 29, 8, 1], Lớp 5 có 29 electron, còn xét theo chiếm chỗ phân lớp quang phổ trạng thái cơ bản, cấu hình của Californi là <span class="font-mono text-neutron-bright">[Rn] 5f¹⁰ 7s²</span> (10 electron ở phân lớp <span class="font-mono text-actinide-glow">5f¹⁰</span> và 2 electron ở phân lớp <span class="font-mono text-white">7s²</span>).
+                        </div>
+                    </div>
+
+                    <!-- Ghi chú phân rã alpha 252Cf -> 248Cm + alpha -->
+                    <div id="cf-decay-note" class="glass-panel rounded-2xl p-4 border-neutron-bright/30 text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-neutron-bright block mb-1">Phân rã Alpha của ²⁵²Cf (~96.91% nhánh phân rã):</strong>
+                        Hạt nhân <span class="font-mono text-white">²⁵²Cf</span> phát xạ hạt alpha (<span class="font-mono text-actinide-glow">⁴He²⁺</span>, vạch alpha chính ~6.12 MeV), biến đổi thành hạt nhân con <strong class="text-actinide-glow font-mono">²⁴⁸Cm</strong> (<span class="font-mono text-slate-200">96 proton, 152 neutron</span>); nhánh còn lại (~3.09%) là phân hạch tự phát sinh neutron năng lượng cao.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Phòng thí nghiệm ảo 2D (#lab) với 2 chế độ chuyển đổi -->
+    <section id="lab" class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-actinide/12 via-obsidian to-obsidian -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-actinide-glow font-mono text-xs font-bold uppercase tracking-widest">Phòng thí nghiệm mô phỏng 2D</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Phòng Thí Nghiệm Ảo Californi</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Chuyển đổi giữa chế độ <strong class="text-white">Phân rã &amp; Hoạt độ (²⁵²Cf / ²⁵¹Cf)</strong> và chế độ <strong class="text-white">Nguồn neutron phân hạch tự phát &amp; Ứng dụng</strong>.
+                    </p>
+                </div>
+
+                <!-- Bộ chuyển đổi 2 chế độ chính -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl glass-panel self-start lg:self-auto gap-1">
+                    <button id="labModeDecayCfBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-actinide-glow to-neutron-bright text-slate-950 shadow-md transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Phân rã &amp; Hoạt độ (²⁵²Cf / ²⁵¹Cf)</span>
+                    </button>
+                    <button id="labModeNeutronCfBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        <span>Nguồn neutron phân hạch tự phát &amp; Ứng dụng</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: PHÂN RÃ & HOẠT ĐỘ (252Cf / 251Cf) -->
+            <div id="lab-panel-cf-decay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas buồng phân rã & neutron 2D trực tiếp -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="cf-decay-canvas-box" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="cfDecayCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs flex flex-wrap items-center gap-3 pointer-events-none">
+                            <span class="inline-flex items-center gap-1.5 text-actinide-glow font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-actinide-glow"></span>
+                                <span id="cf-legend-parent">²⁵²Cf còn lại N(t)/N₀</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-neutron-bright font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutron-bright"></span>
+                                <span id="cf-legend-daughter">Sản phẩm phân rã α (~96.91%) &amp; SF (~3.09%)</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Nút chuyển đổi 252Cf / 251Cf & Thanh trượt 0 - 4 T1/2 -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-slate-400">Chọn đồng vị kiểm tra:</span>
+                            <div class="inline-flex p-1 rounded-xl bg-obsidian/90 border border-slate-800 gap-1">
+                                <button id="selectIso252CfBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-actinide/20 text-actinide-glow border border-actinide-teal/50 transition-all">
+                                    ²⁵²Cf (T₁/₂ ≈ 2.645 năm)
+                                </button>
+                                <button id="selectIso251CfBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white border border-transparent transition-all">
+                                    ²⁵¹Cf (T₁/₂ ≈ 898 năm)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                            <label id="cfTimeLabel" for="cfTimeSlider" class="font-semibold text-slate-200">
+                                Thời gian (0 – 4 T₁/₂ · 0 – 10.58 năm, T₁/₂ ≈ 2.645 năm):
+                            </label>
+                            <span id="cfTimeReadout" class="font-mono font-bold text-actinide-glow">2.65 năm (1.00 T₁/₂)</span>
+                        </div>
+                        <input id="cfTimeSlider" type="range" min="0" max="4" step="0.05" value="1" class="w-full accent-actinide cursor-pointer h-2 bg-slate-800 rounded-lg">
+                        <div id="cfScaleTicks" class="flex justify-between text-[11px] font-mono text-slate-500">
+                            <span>0 T₁/₂ (0n)</span>
+                            <span>1 T₁/₂ (2.65n)</span>
+                            <span>2 T₁/₂ (5.29n)</span>
+                            <span>3 T₁/₂ (7.94n)</span>
+                            <span>4 T₁/₂ (10.58n)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Tỷ lệ N(t)/N0, cân bằng phân hạch tự phát vs phân rã α & thanh tiến trình -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div id="cf-decay-header-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-neutron/15 border border-neutron-bright/35 text-neutron-bright text-xs font-mono font-bold">
+                            ²⁵²Cf • α ~96.91% • SF ~3.09% (~3.76 n / lần SF)
+                        </div>
+
+                        <h3 id="cf-decay-panel-title" class="text-xl font-bold text-white">Phân Tỷ Lệ N(t)/N₀ &amp; Cân Bằng Phân Hạch Tự Phát / Phân Rã α</h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 border border-actinide-teal/30 rounded-2xl p-4">
+                                <div id="cf-rem-label" class="text-xs text-slate-400">Tỷ lệ còn lại N(t)/N₀</div>
+                                <div id="cf-rem-pct" class="text-2xl font-mono font-bold text-actinide-glow mt-1">50.0%</div>
+                                <div id="cf-elapsed-cycles" class="text-[11px] text-slate-500 mt-0.5">Đã trôi qua: 1.00 T₁/₂</div>
+                            </div>
+                            <div class="bg-obsidian/90 border border-neutron-bright/30 rounded-2xl p-4">
+                                <div id="cf-daughter-label" class="text-xs text-slate-400">Đã phân rã tích lũy</div>
+                                <div id="cf-daughter-pct" class="text-2xl font-mono font-bold text-neutron-bright mt-1">50.0%</div>
+                                <div id="cf-elapsed-time" class="text-[11px] text-slate-500 mt-0.5">Thời gian: 2.65 năm</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-1.5 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Nhánh phân rã alpha (α):</span>
+                                <span id="cf-branch-alpha" class="font-mono text-actinide-glow font-bold">~96.91% (→ ²⁴⁸Cm)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Nhánh phân hạch tự phát (SF):</span>
+                                <span id="cf-branch-sf" class="font-mono text-neutron-bright font-bold">~3.09% (~3.76 neutron/SF)</span>
+                            </div>
+                        </div>
+
+                        <!-- Thanh tiến trình 2D trực quan -->
+                        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span id="cf-bar-rem-title" class="text-actinide-glow font-semibold">Phần mẫu ²⁵²Cf còn lại N(t)/N₀</span>
+                                    <span id="cf-bar-rem-label" class="font-mono text-white">50.0%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="cf-bar-rem" class="h-full bg-gradient-to-r from-actinide-teal to-actinide-glow transition-all duration-150" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span id="cf-bar-daughter-title" class="text-neutron-bright font-semibold">Đã phân rã (α ~96.91% &amp; SF ~3.09%)</span>
+                                    <span id="cf-bar-daughter-label" class="font-mono text-white">50.0%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="cf-bar-daughter" class="h-full bg-gradient-to-r from-neutron to-neutron-bright transition-all duration-150" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: NGUỒN NEUTRON PHÂN HẠCH TỰ PHÁT & ỨNG DỤNG -->
+            <div id="lab-panel-cf-neutron" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas 2D mô phỏng nguồn 252Cf + chất làm chậm + mẫu/đầu dò + che chắn -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="cf-neutron-canvas-box" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="cfNeutronCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="text-slate-400">Nguồn <strong class="text-neutron-bright font-mono">²⁵²Cf</strong> • Làm chậm: <strong id="cf-mod-badge" class="text-actinide-glow">Parafin / H₂O (Trung bình)</strong> • Che chắn: <strong id="cf-shield-badge" class="text-emerald-400">Polyetylen bor hóa</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Điều khiển mức độ làm chậm & lớp che chắn -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                                <label for="cfModSlider" class="font-semibold text-slate-200">Mức độ làm chậm neutron (parafin / nước / polyetylen):</label>
+                                <span id="cfModValText" class="font-mono font-bold text-actinide-glow">55% (Neutron nhiệt hóa)</span>
+                            </div>
+                            <input id="cfModSlider" type="range" min="0" max="100" step="5" value="55" class="w-full accent-actinide cursor-pointer h-2 bg-slate-800 rounded-lg">
+                        </div>
+
+                        <div>
+                            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Chọn lớp che chắn neutron:</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <button id="shieldBpeBtn" type="button" class="px-3 py-2 rounded-xl border border-actinide-teal bg-actinide/20 text-white font-bold text-xs transition-all">
+                                    Polyetylen bor hóa
+                                </button>
+                                <button id="shieldCdBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all">
+                                    Cadmi (Cd)
+                                </button>
+                                <button id="shieldConcreteBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all">
+                                    Bê tông nặng
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Giải thích cơ chế làm chậm, che chắn & ứng dụng -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-neutron/15 border border-neutron-bright/35 text-neutron-bright text-xs font-mono font-bold">
+                            ~2.3 × 10⁶ n/(s·µg) • NGUỒN NEUTRON NHỎ GỌN
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white">Tương Tác Neutron <sup>252</sup>Cf, Làm Chậm &amp; Ứng Dụng Thực Tiễn</h3>
+
+                        <p id="cf-neutron-desc" class="text-sm text-slate-300 leading-relaxed">
+                            Phân hạch tự phát của <strong class="text-neutron-bright font-mono">²⁵²Cf</strong> phát ra các neutron nhanh (~2 MeV trung bình). Khi đi qua chất giàu hydro như <strong class="text-actinide-glow">parafin, nước hoặc polyetylen</strong>, neutron giảm động năng thành <strong class="text-white">neutron nhiệt</strong>, làm tăng xác suất tương tác với mẫu phân tích kích hoạt neutron (NAA) hoặc đầu dò, trong khi lớp <strong class="text-emerald-400">polyetylen bor hóa</strong> hấp thụ hiệu quả neutron nhiệt nhờ <span class="font-mono text-slate-200">¹⁰B(n,α)⁷Li</span>.
+                        </p>
+
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-xs text-slate-300 space-y-2 leading-relaxed">
+                            <div><strong class="text-neutron-bright">Khởi động lò phản ứng:</strong> Cung cấp nguồn neutron ban đầu ổn định, kích thước nhỏ gọn để khởi động an toàn lò phản ứng hạt nhân.</div>
+                            <div><strong class="text-actinide-glow">Phân tích kích hoạt neutron (NAA), soi chụp &amp; đo độ ẩm:</strong> Kích hoạt hạt nhân mẫu trong công nghiệp/địa chất, chụp ảnh neutron và đo độ ẩm vật liệu.</div>
+                            <div><strong class="text-actinide-teal">Hóa phối trí Californi(III):</strong> Nghiên cứu liên kết hóa học của ion <span class="font-mono text-white">Cf³⁺</span> trong dung dịch và phức chất phối trí actini nặng.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Tính chất, Ứng dụng, Bảng đối chiếu & An toàn (#properties) -->
+    <section id="properties" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-actinide-glow font-mono text-xs font-bold uppercase tracking-widest">Hóa học Cf³⁺ • Nguồn neutron • Ứng dụng • An toàn</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Tính Chất, Ứng Dụng, Bảng Đối Chiếu &amp; An Toàn</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Tổng hợp 4 thẻ nội dung chuyên sâu về Californi (98 Cf), bảng đối chiếu với Curi (96 Cm) và Einsteini (99 Es), cùng hướng dẫn an toàn bức xạ, neutron và kiểm soát hạt nhân.
+                </p>
+            </div>
+
+            <!-- 4 Thẻ nội dung trọng tâm -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Thẻ 1: Tính chất & Hóa học Cf³⁺ -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-actinide-teal/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-actinide/15 border border-actinide-teal/35 flex items-center justify-center text-actinide-glow mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">1. Tính Chất &amp; Hóa Học Cf³⁺</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Californi là kim loại có <strong class="text-white">ánh kim bạc xám</strong>, khối lượng riêng ước tính <span class="font-mono text-actinide-glow">~15.1 g/cm³</span> và nóng chảy ở <span class="font-mono text-neutron-bright">~900 °C</span>. Trong hóa học dung dịch nước, trạng thái oxi hóa <strong class="text-actinide-glow font-mono">+3</strong> là bền vững nhất, bên cạnh khả năng xuất hiện trạng thái <span class="font-mono text-neutron-bright">+2</span> hoặc <span class="font-mono text-radiant-bright">+4</span> trong một số hợp chất rắn như halogenua, oxit và các phức phối trí Californi(III) đặc trưng.
+                    </p>
+                </div>
+
+                <!-- Thẻ 2: Nguồn neutron phân hạch tự phát ²⁵²Cf -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-neutron-bright/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-neutron/15 border border-neutron-bright/35 flex items-center justify-center text-neutron-bright mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="2"></circle>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"></ellipse>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"></ellipse>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">2. Nguồn Neutron Phân Hạch Tự Phát ²⁵²Cf</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Nhờ nhánh phân hạch tự phát (~3.09%) phát trung bình ~3.76 neutron mỗi lần phân hạch, <strong class="text-neutron-bright font-mono">²⁵²Cf</strong> đạt hiệu suất phát neutron riêng rất cao (<span class="font-mono text-actinide-glow">~2.3 × 10⁶ n/(s·µg)</span>) từ một <strong class="text-white">nguồn điểm nhỏ gọn</strong>. Khác với máy phát neutron điện tử cồng kềnh, nguồn <span class="font-mono text-white">²⁵²Cf</span> hoạt động liên tục mà không cần nguồn điện ngoài.
+                    </p>
+                </div>
+
+                <!-- Thẻ 3: Ứng dụng khoa học & công nghiệp -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-actinide-glow/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-actinide-teal/15 border border-actinide-teal/35 flex items-center justify-center text-actinide-teal mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">3. Ứng Dụng Khoa Học &amp; Công Nghiệp</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Californi được sử dụng để <strong class="text-white">khởi động lò phản ứng hạt nhân</strong>, thực hiện <strong class="text-actinide-glow">phân tích kích hoạt neutron (NAA)</strong>, <strong class="text-neutron-bright">soi chụp neutron &amp; đo độ ẩm</strong> trong công nghiệp/khai khoáng, cũng như làm bia/tiền chất trong tổng hợp các đồng vị actini nặng và <strong class="text-white">nguyên tố siêu nặng</strong>.
+                    </p>
+                </div>
+
+                <!-- Thẻ 4: Thách thức sản xuất & độ hiếm -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-radiant-bright/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-radiant/15 border border-radiant-bright/35 flex items-center justify-center text-radiant-bright mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">4. Thách Thức Sản Xuất &amp; Độ Hiếm</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Tổng hợp Californi đòi hỏi chiếu xạ neutron thông lượng cực cao trong các lò phản ứng nghiên cứu chuyên dụng (như <strong class="text-actinide-glow">HFIR</strong> hoặc <strong class="text-neutron-bright">SM3</strong>) qua chuỗi bắt neutron nhiều bước từ <span class="font-mono text-slate-200">Pu / Cm</span>, sau đó tách hóa học tinh vi. Lượng sản xuất toàn cầu chỉ ở mức <strong class="text-white">microgram đến miligam</strong> mỗi năm với chi phí rất cao.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bảng so sánh giữa Californi (Cf - 98), Curi (Cm - 96) và Einsteini (Es - 99) -->
+            <div>
+                <div class="max-w-3xl mb-6">
+                    <span class="text-actinide-glow font-mono text-xs font-bold uppercase tracking-widest">Bảng đối chiếu nguyên tố</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">So Sánh Californi (Cf - 98), Curi (Cm - 96) &amp; Einsteini (Es - 99)</h3>
+                </div>
+
+                <div class="overflow-x-auto glass-panel rounded-3xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-obsidian/85 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 text-slate-400 font-semibold">Tiêu chí</th>
+                                <th class="py-4 px-5 text-actinide-glow font-bold bg-actinide/5">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-actinide/20 border border-actinide-teal/40 font-mono">98 Cf</span>
+                                        Californi
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-neutron-bright font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-neutron/20 border border-neutron-bright/40 font-mono">96 Cm</span>
+                                        Curi
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-radiant-bright font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-radiant/20 border border-radiant-bright/40 font-mono">99 Es</span>
+                                        Einsteini
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Số hiệu nguyên tử</td>
+                                <td class="py-3.5 px-5 font-mono text-actinide-glow font-bold bg-actinide/5">Z = 98 (Họ Actini • Chu kỳ 7)</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">Z = 96 (Họ Actini • Chu kỳ 7)</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">Z = 99 (Họ Actini • Chu kỳ 7)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Cấu hình electron</td>
+                                <td class="py-3.5 px-5 font-mono text-actinide-glow font-semibold bg-actinide/5">[Rn] 5f¹⁰ 7s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Rn] 5f⁷ 6d¹ 7s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Rn] 5f¹¹ 7s²</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Đồng vị tiêu biểu &amp; Chu kỳ bán rã</td>
+                                <td class="py-3.5 px-5 text-neutron-bright font-semibold bg-actinide/5"><span class="font-mono">²⁵²Cf</span> (~2.645 năm); <span class="font-mono">²⁵¹Cf</span> (~898 năm)</td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono">²⁴⁴Cm</span> (~18.11 năm); <span class="font-mono">²⁴⁷Cm</span> (~1.56×10⁷ năm)</td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono">²⁵²Es</span> (~471.7 ngày); <span class="font-mono">²⁵⁴Es</span> (~275.7 ngày)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Trạng thái oxi hóa phổ biến</td>
+                                <td class="py-3.5 px-5 text-white bg-actinide/5"><span class="font-mono text-actinide-glow">+3</span> (bền nhất); có thể <span class="font-mono">+2, +4</span></td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono text-neutron-bright">+3</span> chủ đạo (cấu hình bán bão hòa <span class="font-mono">5f⁷</span>)</td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono text-radiant-bright">+3</span> chủ đạo; có thể <span class="font-mono">+2</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Vai trò &amp; Đặc điểm chính</td>
+                                <td class="py-3.5 px-5 text-slate-200 bg-actinide/5">Nguồn neutron phân hạch tự phát <span class="font-mono">²⁵²Cf</span>, khởi động lò, NAA, siêu nặng</td>
+                                <td class="py-3.5 px-5 text-slate-300">Quang phổ APXS (<span class="font-mono">²⁴⁴Cm</span>), tiền chất tổng hợp transcurium</td>
+                                <td class="py-3.5 px-5 text-slate-300">Nghiên cứu cơ bản actini nặng &amp; bia tạo nguyên tố siêu nặng (như Mendelevi)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Khung An toàn bức xạ, neutron & kiểm soát hạt nhân -->
+            <div class="bg-gradient-to-r from-red-950/50 via-slate-900 to-obsidian border border-red-500/35 rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <h3 class="text-xl font-bold text-white">An Toàn Bức Xạ, Neutron &amp; Kiểm Soát Hạt Nhân</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Californi — đặc biệt là <strong class="text-neutron-bright font-mono">²⁵²Cf</strong> — phát ra <strong class="text-white">bức xạ neutron phân hạch tự phát cường độ cao và bức xạ gamma</strong>, kèm <strong class="text-actinide-glow">nhiệt phân rã</strong> đáng kể và <strong class="text-red-300">độc tính phóng xạ alpha rất cao</strong> nếu bị hít hoặc nuốt phải. Việc che chắn yêu cầu kết hợp <strong class="text-white">chất làm chậm giàu hydro</strong> (nước, parafin, polyetylen) để giảm năng lượng neutron và <strong class="text-actinide-glow">vật liệu hấp thụ neutron</strong> (như bo hoặc cadmi), cùng che chắn gamma phù hợp. Mọi thao tác phải thực hiện trong <strong class="text-white">hộp găng tay kín khí (glovebox)</strong> hoặc buồng/cơ sở hạt nhân được cấp phép, tuân thủ nghiêm ngặt quy định <strong class="text-neutron-bright">kiểm soát vật liệu hạt nhân và an toàn bức xạ</strong>. <em class="text-slate-400">Lưu ý: Các mô phỏng trên trang web này chỉ phục vụ mục đích học tập và trực quan hóa 2D.</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer gọn gàng bằng tiếng Việt -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-actinide/15 border border-actinide-teal/40 font-mono font-bold text-actinide-glow text-xs">98 Cf</span>
+                <span>Trang thông tin khoa học trực quan về nguyên tố Californi</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Tài liệu giáo dục STEM • Mô phỏng 2D HTML5 Canvas
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển giao diện & 3 mô phỏng HTML5 Canvas -->
+    <script>
+        // Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // =========================================================================
+        // 1. MÔ PHỎNG NGUYÊN TỬ BOHR 2D (252Cf) & PHÂN RÃ ALPHA (252Cf -> 248Cm + α)
+        // =========================================================================
+        const atomCanvas = document.getElementById('atomCanvas');
+        const atomCtx = atomCanvas.getContext('2d');
+        const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+        // 7 lớp vỏ của nguyên tử Cf (Z = 98): [2, 8, 18, 32, 29, 8, 1]
+        // Ghi chú rõ ràng cấu hình chiếm chỗ phân lớp trạng thái cơ bản [Rn] 5f10 7s2
+        const cfShells = [
+            {
+                id: 0,
+                label: 'Lớp 1 (K)',
+                electrons: 2,
+                color: '#22d3ee',
+                speed: 1.65,
+                desc: 'Lớp vỏ trong cùng (2 electron) chịu lực hút hạt nhân mạnh nhất (+98) của hạt nhân Californi.'
+            },
+            {
+                id: 1,
+                label: 'Lớp 2 (L)',
+                electrons: 8,
+                color: '#2dd4bf',
+                speed: -1.25,
+                desc: 'Lớp vỏ 8 electron nằm bên trong, góp phần che chắn điện tích hạt nhân cho các lớp vỏ phía ngoài.'
+            },
+            {
+                id: 2,
+                label: 'Lớp 3 (M)',
+                electrons: 18,
+                color: '#38bdf8',
+                speed: 0.98,
+                desc: 'Lớp vỏ 18 electron hoàn chỉnh ở vùng lõi nguyên tử, ổn định cấu trúc lớp vỏ bên trong.'
+            },
+            {
+                id: 3,
+                label: 'Lớp 4 (N)',
+                electrons: 32,
+                color: '#34d399',
+                speed: -0.78,
+                desc: 'Lớp vỏ chứa 32 electron nằm sâu bên trong, tạo lớp đệm điện tử cho các lớp actini nặng.'
+            },
+            {
+                id: 4,
+                label: 'Lớp 5 (O • 29 e⁻ hiển thị)',
+                electrons: 29,
+                color: '#67e8f9',
+                speed: 0.62,
+                desc: 'Theo phân bố lớp vỏ [2, 8, 18, 32, 29, 8, 1], Lớp 5 hiển thị 29 electron; theo chiếm chỗ phân lớp trạng thái cơ bản, Californi có cấu hình [Rn] 5f¹⁰ 7s² (10 electron phân lớp 5f và 2 electron phân lớp 7s).'
+            },
+            {
+                id: 5,
+                label: 'Lớp 6 (P)',
+                electrons: 8,
+                color: '#a855f7',
+                speed: -0.48,
+                desc: 'Lớp vỏ 8 electron nằm giữa lớp thứ 5 và lớp ngoài cùng, tham gia định hình kích thước nguyên tử.'
+            },
+            {
+                id: 6,
+                label: 'Lớp 7 (Q • 1 e⁻ hiển thị)',
+                electrons: 1,
+                color: '#fbbf24',
+                speed: 0.36,
+                desc: 'Hiển thị 1 electron ở Lớp 7 theo sơ đồ [2, 8, 18, 32, 29, 8, 1]; cấu hình cơ bản [Rn] 5f¹⁰ 7s² gắn với trạng thái oxi hóa phổ biến +3 của Cf³⁺ trong dung dịch.'
+            }
+        ];
+
+        let isCfPlaying = true;
+        let cfSpeed = 1.0;
+        let selectedCfShell = 4;
+        let lastCfAtomTs = 0;
+        let cfShellAngles = cfShells.map((_, i) => i * 0.72);
+
+        let isCfDecayedToCm248 = false;
+        let cfAlphaParticle = null;
+        let cfDecayWave = { radius: 0, alpha: 0 };
+
+        // 64 nucleon đại diện trong hạt nhân
+        const cfNucleons = [];
+        for (let i = 0; i < 64; i++) {
+            const r = Math.sqrt(i / 64) * 15;
+            const theta = i * 2.39996;
+            cfNucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i < 25
+            });
+        }
+
+        const cfShellGridEl = document.getElementById('cf-shell-grid');
+        const cfShellInfoEl = document.getElementById('cf-shell-info');
+        const cfAtomTitleEl = document.getElementById('cf-atom-title');
+        const cfAtomSubEl = document.getElementById('cf-atom-sub');
+        const cfNucleusHeadingEl = document.getElementById('cf-nucleus-heading');
+        const cfNucleusBadgeEl = document.getElementById('cf-nucleus-badge');
+        const cfProtonValEl = document.getElementById('cf-proton-val');
+        const cfProtonSubEl = document.getElementById('cf-proton-sub');
+        const cfNeutronValEl = document.getElementById('cf-neutron-val');
+        const cfNeutronSubEl = document.getElementById('cf-neutron-sub');
+        const cfDecayNoteEl = document.getElementById('cf-decay-note');
+
+        function renderCfShellGrid() {
+            cfShellGridEl.innerHTML = '';
+            cfShells.forEach((shell, idx) => {
+                const isSel = selectedCfShell === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-2 rounded-xl border text-left transition-all ${
+                    isSel
+                        ? 'bg-slate-800 border-actinide-teal shadow-md'
+                        : 'bg-obsidian/80 hover:bg-slate-900 border-slate-800'
+                }`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${shell.color}; box-shadow: 0 0 6px ${shell.color}"></span>
+                        <span class="text-[11px] font-bold text-white truncate">Lớp ${idx + 1}</span>
+                    </div>
+                    <div class="font-mono text-xs text-actinide-glow mt-1">${shell.electrons} e⁻</div>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedCfShell = idx;
+                    renderCfShellGrid();
+                    cfShellInfoEl.innerHTML = `<strong class="text-actinide-glow block mb-1">${shell.label} — ${shell.electrons} electron:</strong>${shell.desc}`;
+                });
+                cfShellGridEl.appendChild(btn);
+            });
+        }
+
+        function syncCfNucleusUI() {
+            if (!isCfDecayedToCm248) {
+                cfNucleusHeadingEl.textContent = 'Hạt nhân ²⁵²Cf';
+                cfNucleusBadgeEl.textContent = 'Z = 98 • N = 154 • A = 252';
+                cfNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-actinide/15 text-actinide-glow border border-actinide-teal/35';
+                cfProtonValEl.textContent = '98';
+                cfProtonSubEl.textContent = 'Điện tích hạt nhân +98';
+                cfNeutronValEl.textContent = '154';
+                cfNeutronSubEl.textContent = 'Số khối A = 252';
+                cfAtomTitleEl.textContent = 'Hạt nhân ²⁵²Cf (98 p⁺, 154 n⁰) • 98 e⁻';
+                cfAtomSubEl.textContent = '7 lớp vỏ: [2, 8, 18, 32, 29, 8, 1] • Cấu hình [Rn] 5f¹⁰ 7s²';
+                cfDecayNoteEl.innerHTML = `<strong class="text-neutron-bright block mb-1">Phân rã Alpha của ²⁵²Cf (~96.91% nhánh phân rã):</strong>Hạt nhân <span class="font-mono text-white">²⁵²Cf</span> phát xạ hạt alpha (<span class="font-mono text-actinide-glow">⁴He²⁺</span>, vạch alpha chính ~6.12 MeV), biến đổi thành hạt nhân con <strong class="text-actinide-glow font-mono">²⁴⁸Cm</strong> (<span class="font-mono text-slate-200">96 proton, 152 neutron</span>); nhánh còn lại (~3.09%) là phân hạch tự phát sinh neutron năng lượng cao.`;
+            } else {
+                cfNucleusHeadingEl.textContent = 'Hạt nhân con ²⁴⁸Cm (Sau phân rã α)';
+                cfNucleusBadgeEl.textContent = 'Z = 96 • N = 152 • A = 248';
+                cfNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-neutron/20 text-neutron-bright border border-neutron-bright/50';
+                cfProtonValEl.textContent = '96';
+                cfProtonSubEl.textContent = 'Giảm 2 proton (theo hạt α)';
+                cfNeutronValEl.textContent = '152';
+                cfNeutronSubEl.textContent = 'Giảm 2 neutron (số khối A = 248)';
+                cfAtomTitleEl.textContent = 'Hạt nhân con ²⁴⁸Cm (96 p⁺, 152 n⁰) + Hạt α (~6.12 MeV)';
+                cfAtomSubEl.textContent = '²⁵²Cf → ²⁴⁸Cm + α • Hạt nhân con Z = 96, N = 152';
+                cfDecayNoteEl.innerHTML = `<strong class="text-actinide-glow block mb-1">Đã chuyển sang hạt nhân con ²⁴⁸Cm (Z = 96, N = 152):</strong>Hạt alpha (<span class="font-mono text-neutron-bright">⁴He²⁺</span>, ~6.12 MeV) mang theo 2 proton và 2 neutron, biến đổi <span class="font-mono text-white">²⁵²Cf</span> thành <strong class="text-actinide-glow font-mono">²⁴⁸Cm</strong>. Nhấp <em>Đặt lại về ²⁵²Cf</em> để quay về trạng thái ban đầu.`;
+            }
+        }
+
+        document.getElementById('emitCfAlphaBtn').addEventListener('click', () => {
+            const w = atomWrapper.clientWidth || 460;
+            const h = atomWrapper.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+            const angle = -0.62;
+            const speed = 250;
+
+            isCfDecayedToCm248 = true;
+            cfAlphaParticle = {
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                trail: []
+            };
+            cfDecayWave = { radius: 18, alpha: 0.95 };
+            syncCfNucleusUI();
+        });
+
+        document.getElementById('resetCf252Btn').addEventListener('click', () => {
+            isCfDecayedToCm248 = false;
+            cfAlphaParticle = null;
+            cfDecayWave = { radius: 0, alpha: 0 };
+            syncCfNucleusUI();
+        });
+
+        function resizeAtomCanvas() {
+            const rect = atomWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            atomCanvas.width = rect.width * dpr;
+            atomCanvas.height = rect.height * dpr;
+            atomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAtom(timestamp) {
+            if (!lastCfAtomTs) lastCfAtomTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastCfAtomTs) / 1000);
+            lastCfAtomTs = timestamp;
+
+            const width = atomWrapper.clientWidth;
+            const height = atomWrapper.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (cfShells.length - 1);
+
+            atomCtx.clearRect(0, 0, width, height);
+
+            // Trục tọa độ nền
+            atomCtx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+            atomCtx.lineWidth = 1;
+            atomCtx.beginPath();
+            atomCtx.moveTo(cx, 12);
+            atomCtx.lineTo(cx, height - 12);
+            atomCtx.moveTo(12, cy);
+            atomCtx.lineTo(width - 12, cy);
+            atomCtx.stroke();
+
+            if (isCfPlaying) {
+                cfShells.forEach((s, i) => {
+                    cfShellAngles[i] += s.speed * cfSpeed * dt;
+                });
+            }
+
+            // Sóng lan tỏa phân rã alpha
+            if (cfDecayWave.alpha > 0) {
+                cfDecayWave.radius += dt * 195;
+                cfDecayWave.alpha = Math.max(0, cfDecayWave.alpha - dt * 0.75);
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, cfDecayWave.radius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = `rgba(34, 211, 238, ${cfDecayWave.alpha})`;
+                atomCtx.lineWidth = 3.5;
+                atomCtx.stroke();
+            }
+
+            // Vẽ 7 lớp vỏ & electron
+            cfShells.forEach((shell, idx) => {
+                const r = innerStart + idx * ringStep;
+                const isSel = selectedCfShell === idx;
+
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                atomCtx.strokeStyle = isSel ? shell.color : 'rgba(148, 163, 184, 0.22)';
+                atomCtx.lineWidth = isSel ? 2.2 : 1.1;
+                atomCtx.stroke();
+
+                const eRadius = (idx === 4 || idx === 6) ? 4.0 : (shell.electrons > 20 ? 2.3 : 2.9);
+                for (let e = 0; e < shell.electrons; e++) {
+                    const theta = cfShellAngles[idx] + (e * Math.PI * 2) / shell.electrons;
+                    const ex = cx + Math.cos(theta) * r;
+                    const ey = cy + Math.sin(theta) * r;
+
+                    atomCtx.beginPath();
+                    atomCtx.arc(ex, ey, isSel ? eRadius + 1 : eRadius, 0, Math.PI * 2);
+                    atomCtx.fillStyle = shell.color;
+                    atomCtx.fill();
+                }
+            });
+
+            // Hào quang hạt nhân
+            const nucGrad = atomCtx.createRadialGradient(cx, cy, 2, cx, cy, 26);
+            nucGrad.addColorStop(0, isCfDecayedToCm248 ? 'rgba(251, 191, 36, 0.65)' : 'rgba(34, 211, 238, 0.65)');
+            nucGrad.addColorStop(0.6, 'rgba(45, 212, 191, 0.22)');
+            nucGrad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+            atomCtx.beginPath();
+            atomCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+            atomCtx.fillStyle = nucGrad;
+            atomCtx.fill();
+
+            // Vẽ nucleon
+            cfNucleons.forEach(n => {
+                atomCtx.beginPath();
+                atomCtx.arc(cx + n.x * 0.85, cy + n.y * 0.85, 2.8, 0, Math.PI * 2);
+                atomCtx.fillStyle = n.isProton ? '#fb7185' : '#cbd5e1';
+                atomCtx.fill();
+            });
+
+            // Nhãn hạt nhân
+            atomCtx.fillStyle = '#ffffff';
+            atomCtx.font = 'bold 10px "JetBrains Mono", monospace';
+            atomCtx.textAlign = 'center';
+            atomCtx.textBaseline = 'middle';
+            atomCtx.fillText(isCfDecayedToCm248 ? '²⁴⁸Cm' : '²⁵²Cf', cx, cy);
+
+            // Vẽ hạt alpha bứt ra
+            if (cfAlphaParticle) {
+                cfAlphaParticle.trail.push({ x: cfAlphaParticle.x, y: cfAlphaParticle.y });
+                if (cfAlphaParticle.trail.length > 26) cfAlphaParticle.trail.shift();
+
+                cfAlphaParticle.x += cfAlphaParticle.vx * dt;
+                cfAlphaParticle.y += cfAlphaParticle.vy * dt;
+
+                for (let t = 0; t < cfAlphaParticle.trail.length; t++) {
+                    const pt = cfAlphaParticle.trail[t];
+                    const ratio = (t + 1) / cfAlphaParticle.trail.length;
+                    atomCtx.beginPath();
+                    atomCtx.arc(pt.x, pt.y, 4 * ratio, 0, Math.PI * 2);
+                    atomCtx.fillStyle = `rgba(251, 191, 36, ${ratio * 0.65})`;
+                    atomCtx.fill();
+                }
+
+                const ax = cfAlphaParticle.x;
+                const ay = cfAlphaParticle.y;
+                const alphaDots = [
+                    { dx: -3.5, dy: -3.5, p: true },
+                    { dx: 3.5,  dy: 3.5,  p: true },
+                    { dx: 3.5,  dy: -3.5, p: false },
+                    { dx: -3.5, dy: 3.5,  p: false }
+                ];
+                alphaDots.forEach(o => {
+                    atomCtx.beginPath();
+                    atomCtx.arc(ax + o.dx, ay + o.dy, 3.2, 0, Math.PI * 2);
+                    atomCtx.fillStyle = o.p ? '#fb7185' : '#f8fafc';
+                    atomCtx.fill();
+                });
+
+                atomCtx.fillStyle = '#fbbf24';
+                atomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                atomCtx.textAlign = 'left';
+                atomCtx.fillText('α (~6.12 MeV)', Math.min(width - 110, ax + 10), Math.max(20, ay - 8));
+
+                if (ax > width + 30 || ay < -30 || ax < -30 || ay > height + 30) {
+                    cfAlphaParticle.x = cx;
+                    cfAlphaParticle.y = cy;
+                    cfAlphaParticle.trail = [];
+                }
+            }
+
+            requestAnimationFrame(drawAtom);
+        }
+
+        // Nhấp chọn lớp vỏ trực tiếp trên canvas
+        atomCanvas.addEventListener('click', (e) => {
+            const rect = atomCanvas.getBoundingClientRect();
+            const dist = Math.hypot((e.clientX - rect.left) - rect.width / 2, (e.clientY - rect.top) - rect.height / 2);
+            const maxRadius = Math.min(rect.width / 2, rect.height / 2) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (cfShells.length - 1);
+
+            let closest = -1;
+            let minDiff = 16;
+            cfShells.forEach((_, idx) => {
+                const diff = Math.abs(dist - (innerStart + idx * ringStep));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = idx;
+                }
+            });
+
+            if (closest !== -1) {
+                selectedCfShell = closest;
+                renderCfShellGrid();
+                const s = cfShells[closest];
+                cfShellInfoEl.innerHTML = `<strong class="text-actinide-glow block mb-1">${s.label} — ${s.electrons} electron:</strong>${s.desc}`;
+            }
+        });
+
+        const toggleCfAtomBtn = document.getElementById('toggleCfAtomBtn');
+        const cfPlayLabelEl = document.getElementById('cf-play-label');
+        const cfSpeedSlider = document.getElementById('cfSpeedSlider');
+        const cfSpeedText = document.getElementById('cfSpeedText');
+
+        toggleCfAtomBtn.addEventListener('click', () => {
+            isCfPlaying = !isCfPlaying;
+            cfPlayLabelEl.textContent = isCfPlaying ? 'Tạm dừng quay' : 'Tiếp tục quay';
+        });
+
+        cfSpeedSlider.addEventListener('input', (e) => {
+            cfSpeed = parseFloat(e.target.value);
+            cfSpeedText.textContent = cfSpeed.toFixed(1) + 'x';
+        });
+
+        // =========================================================================
+        // 2. PHÒNG THÍ NGHIỆM ẢO 2D (#lab) — CHUYỂN ĐỔI 2 CHẾ ĐỘ
+        // =========================================================================
+        const labModeDecayCfBtn = document.getElementById('labModeDecayCfBtn');
+        const labModeNeutronCfBtn = document.getElementById('labModeNeutronCfBtn');
+        const labPanelCfDecay = document.getElementById('lab-panel-cf-decay');
+        const labPanelCfNeutron = document.getElementById('lab-panel-cf-neutron');
+
+        labModeDecayCfBtn.addEventListener('click', () => {
+            labPanelCfDecay.classList.remove('hidden');
+            labPanelCfNeutron.classList.add('hidden');
+            labModeDecayCfBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-actinide-glow to-neutron-bright text-slate-950 shadow-md transition-all flex items-center gap-2';
+            labModeNeutronCfBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeCfDecayCanvas();
+        });
+
+        labModeNeutronCfBtn.addEventListener('click', () => {
+            labPanelCfNeutron.classList.remove('hidden');
+            labPanelCfDecay.classList.add('hidden');
+            labModeNeutronCfBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-actinide-glow to-neutron-bright text-slate-950 shadow-md transition-all flex items-center gap-2';
+            labModeDecayCfBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeCfNeutronCanvas();
+        });
+
+        // --- Chế độ 1: Phân rã & Hoạt độ (252Cf / 251Cf) ---
+        const cfDecayCanvas = document.getElementById('cfDecayCanvas');
+        const cfDecayCtx = cfDecayCanvas.getContext('2d');
+        const cfDecayCanvasBox = document.getElementById('cf-decay-canvas-box');
+        const cfTimeSlider = document.getElementById('cfTimeSlider');
+        const cfTimeReadout = document.getElementById('cfTimeReadout');
+        const cfTimeLabel = document.getElementById('cfTimeLabel');
+        const cfScaleTicks = document.getElementById('cfScaleTicks');
+
+        const selectIso252CfBtn = document.getElementById('selectIso252CfBtn');
+        const selectIso251CfBtn = document.getElementById('selectIso251CfBtn');
+
+        const cfLegendParent = document.getElementById('cf-legend-parent');
+        const cfLegendDaughter = document.getElementById('cf-legend-daughter');
+        const cfDecayHeaderBadge = document.getElementById('cf-decay-header-badge');
+        const cfDecayPanelTitle = document.getElementById('cf-decay-panel-title');
+        const cfRemLabel = document.getElementById('cf-rem-label');
+        const cfRemPctEl = document.getElementById('cf-rem-pct');
+        const cfElapsedCyclesEl = document.getElementById('cf-elapsed-cycles');
+        const cfDaughterLabel = document.getElementById('cf-daughter-label');
+        const cfDaughterPctEl = document.getElementById('cf-daughter-pct');
+        const cfElapsedTimeEl = document.getElementById('cf-elapsed-time');
+        const cfBranchAlphaEl = document.getElementById('cf-branch-alpha');
+        const cfBranchSfEl = document.getElementById('cf-branch-sf');
+        const cfBarRemTitle = document.getElementById('cf-bar-rem-title');
+        const cfBarDaughterTitle = document.getElementById('cf-bar-daughter-title');
+        const cfBarRemLabel = document.getElementById('cf-bar-rem-label');
+        const cfBarDaughterLabel = document.getElementById('cf-bar-daughter-label');
+        const cfBarRem = document.getElementById('cf-bar-rem');
+        const cfBarDaughter = document.getElementById('cf-bar-daughter');
+
+        let selectedCfIsotope = '252Cf'; // '252Cf' | '251Cf'
+
+        const cfSampleNodes = [];
+        for (let i = 0; i < 120; i++) {
+            cfSampleNodes.push({
+                nx: ((i % 15) + 0.5) / 15,
+                ny: (Math.floor(i / 15) + 0.5) / 8,
+                threshold: (i + 0.5) / 120,
+                isSfBranch: (i % 32) === 0 // ~3.1% tương ứng nhánh phân hạch tự phát ~3.09% của 252Cf
+            });
+        }
+
+        function setCfDecayIsotope(iso) {
+            selectedCfIsotope = iso;
+            const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-actinide/20 text-actinide-glow border border-actinide-teal/50 transition-all';
+            const idleCls = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white border border-transparent transition-all';
+
+            selectIso252CfBtn.className = iso === '252Cf' ? activeCls : idleCls;
+            selectIso251CfBtn.className = iso === '251Cf' ? activeCls : idleCls;
+
+            if (iso === '252Cf') {
+                cfTimeLabel.textContent = 'Thời gian (0 – 4 T₁/₂ · 0 – 10.58 năm, T₁/₂ ≈ 2.645 năm):';
+                cfScaleTicks.innerHTML = '<span>0 T₁/₂ (0n)</span><span>1 T₁/₂ (2.65n)</span><span>2 T₁/₂ (5.29n)</span><span>3 T₁/₂ (7.94n)</span><span>4 T₁/₂ (10.58n)</span>';
+                cfLegendParent.textContent = '²⁵²Cf còn lại N(t)/N₀';
+                cfLegendDaughter.textContent = 'Đã phân rã (α ~96.91% & SF ~3.09%)';
+                cfDecayHeaderBadge.textContent = '²⁵²Cf • α ~96.91% • SF ~3.09% (~3.76 n / lần SF)';
+                cfDecayPanelTitle.textContent = 'Phân Tỷ Lệ N(t)/N₀ & Cân Bằng Phân Hạch Tự Phát / Phân Rã α';
+                cfRemLabel.textContent = 'Tỷ lệ còn lại N(t)/N₀';
+                cfDaughterLabel.textContent = 'Đã phân rã tích lũy';
+                cfBranchAlphaEl.textContent = '~96.91% (→ ²⁴⁸Cm)';
+                cfBranchSfEl.textContent = '~3.09% (~3.76 neutron/SF)';
+                cfBarRemTitle.textContent = 'Phần mẫu ²⁵²Cf còn lại N(t)/N₀';
+                cfBarDaughterTitle.textContent = 'Đã phân rã (α ~96.91% & SF ~3.09%)';
+            } else {
+                cfTimeLabel.textContent = 'Thời gian (0 – 4 T₁/₂ · 0 – 3,592 năm, T₁/₂ ≈ 898 năm):';
+                cfScaleTicks.innerHTML = '<span>0 T₁/₂ (0n)</span><span>1 T₁/₂ (898n)</span><span>2 T₁/₂ (1,796n)</span><span>3 T₁/₂ (2,694n)</span><span>4 T₁/₂ (3,592n)</span>';
+                cfLegendParent.textContent = '²⁵¹Cf còn lại N(t)/N₀';
+                cfLegendDaughter.textContent = 'Hạt nhân con ²⁴⁷Cm (phân rã α chủ đạo)';
+                cfDecayHeaderBadge.textContent = '²⁵¹Cf (T₁/₂ ≈ 898 NĂM) • PHÂN RÃ α CHỦ ĐẠO';
+                cfDecayPanelTitle.textContent = 'Phân Tỷ Lệ N(t)/N₀ Của Đồng Vị ²⁵¹Cf (T₁/₂ ≈ 898 Năm)';
+                cfRemLabel.textContent = 'Tỷ lệ còn lại N(t)/N₀';
+                cfDaughterLabel.textContent = 'Đã phân rã → ²⁴⁷Cm';
+                cfBranchAlphaEl.textContent = 'Chủ đạo (→ ²⁴⁷Cm)';
+                cfBranchSfEl.textContent = 'Rất nhỏ so với ²⁵²Cf';
+                cfBarRemTitle.textContent = 'Phần mẫu ²⁵¹Cf còn lại N(t)/N₀';
+                cfBarDaughterTitle.textContent = 'Đã phân rã tích lũy (→ ²⁴⁷Cm)';
+            }
+
+            updateCfDecaySim();
+        }
+
+        selectIso252CfBtn.addEventListener('click', () => setCfDecayIsotope('252Cf'));
+        selectIso251CfBtn.addEventListener('click', () => setCfDecayIsotope('251Cf'));
+
+        function updateCfDecaySim() {
+            const cycles = parseFloat(cfTimeSlider.value);
+            const remFrac = Math.pow(0.5, cycles);
+            const decayedFrac = 1 - remFrac;
+            const remStr = `${(remFrac * 100).toFixed(1)}%`;
+            const decStr = `${(decayedFrac * 100).toFixed(1)}%`;
+
+            cfRemPctEl.textContent = remStr;
+            cfDaughterPctEl.textContent = decStr;
+            cfElapsedCyclesEl.textContent = `Đã trôi qua: ${cycles.toFixed(2)} T₁/₂`;
+            cfBarRemLabel.textContent = remStr;
+            cfBarDaughterLabel.textContent = decStr;
+            cfBarRem.style.width = remStr;
+            cfBarDaughter.style.width = decStr;
+
+            if (selectedCfIsotope === '252Cf') {
+                const years = cycles * 2.645;
+                cfTimeReadout.textContent = `${years.toFixed(2)} năm (${cycles.toFixed(2)} T₁/₂)`;
+                cfElapsedTimeEl.textContent = `Thời gian: ${years.toFixed(2)} năm`;
+            } else {
+                const years = cycles * 898;
+                cfTimeReadout.textContent = `${years.toLocaleString('vi-VN', { maximumFractionDigits: 0 })} năm (${cycles.toFixed(2)} T₁/₂)`;
+                cfElapsedTimeEl.textContent = `Thời gian: ${years.toLocaleString('vi-VN', { maximumFractionDigits: 0 })} năm`;
+            }
+
+            renderCfDecayCanvas(decayedFrac);
+        }
+
+        function resizeCfDecayCanvas() {
+            const rect = cfDecayCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            cfDecayCanvas.width = rect.width * dpr;
+            cfDecayCanvas.height = rect.height * dpr;
+            cfDecayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updateCfDecaySim();
+        }
+
+        function renderCfDecayCanvas(decayedFrac) {
+            const width = cfDecayCanvasBox.clientWidth;
+            const height = cfDecayCanvasBox.clientHeight;
+            if (width === 0 || height === 0) return;
+
+            cfDecayCtx.clearRect(0, 0, width, height);
+
+            const padX = 34;
+            const padT = 56;
+            const padB = 34;
+            const w = width - padX * 2;
+            const h = height - padT - padB;
+
+            cfDecayCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+            cfDecayCtx.lineWidth = 1.5;
+            cfDecayCtx.beginPath();
+            cfDecayCtx.roundRect(padX, padT, w, h, 16);
+            cfDecayCtx.stroke();
+
+            cfSampleNodes.forEach((node, idx) => {
+                const isDecayed = node.threshold <= decayedFrac;
+                const jx = Math.sin(idx * 15.73) * 5;
+                const jy = Math.cos(idx * 23.11) * 5;
+                const x = padX + node.nx * w + jx;
+                const y = padT + node.ny * h + jy;
+
+                cfDecayCtx.beginPath();
+                cfDecayCtx.arc(x, y, 5.2, 0, Math.PI * 2);
+                if (!isDecayed) {
+                    cfDecayCtx.fillStyle = '#67e8f9';
+                } else {
+                    cfDecayCtx.fillStyle = (selectedCfIsotope === '252Cf' && node.isSfBranch) ? '#fbbf24' : '#34d399';
+                }
+                cfDecayCtx.fill();
+            });
+
+            const caption = selectedCfIsotope === '252Cf'
+                ? '120 hạt nhân đại diện (Lục lam: ²⁵²Cf còn lại • Xanh ngọc: Phân rã α • Vàng hổ phách: Nhánh SF ~3.09%)'
+                : '120 hạt nhân đại diện (Lục lam: ²⁵¹Cf còn lại • Xanh ngọc: Đã phân rã → ²⁴⁷Cm)';
+
+            cfDecayCtx.fillStyle = '#94a3b8';
+            cfDecayCtx.font = '11px "Inter", sans-serif';
+            cfDecayCtx.textAlign = 'center';
+            cfDecayCtx.fillText(caption, width / 2, height - 12);
+        }
+
+        cfTimeSlider.addEventListener('input', updateCfDecaySim);
+
+        // --- Chế độ 2: Nguồn neutron phân hạch tự phát 252Cf & Ứng dụng ---
+        const cfNeutronCanvas = document.getElementById('cfNeutronCanvas');
+        const cfNeutronCtx = cfNeutronCanvas.getContext('2d');
+        const cfNeutronCanvasBox = document.getElementById('cf-neutron-canvas-box');
+        const cfModSlider = document.getElementById('cfModSlider');
+        const cfModValText = document.getElementById('cfModValText');
+        const cfModBadge = document.getElementById('cf-mod-badge');
+        const cfShieldBadge = document.getElementById('cf-shield-badge');
+        const cfNeutronDesc = document.getElementById('cf-neutron-desc');
+
+        const shieldBpeBtn = document.getElementById('shieldBpeBtn');
+        const shieldCdBtn = document.getElementById('shieldCdBtn');
+        const shieldConcreteBtn = document.getElementById('shieldConcreteBtn');
+
+        let cfModLevel = 55; // 0..100
+        let cfShieldType = 'bpe'; // 'bpe' | 'cd' | 'concrete'
+        let lastCfNeutronTs = 0;
+
+        // Các hạt neutron chuyển động từ nguồn 252Cf qua vùng làm chậm & che chắn
+        const simNeutrons = Array.from({ length: 18 }, (_, i) => ({
+            progress: i / 18,
+            spreadY: ((i % 7) - 3) * 0.14,
+            speed: 0.34 + (i % 5) * 0.045,
+            thermalized: false
+        }));
+
+        function updateModLabel() {
+            if (cfModLevel < 25) {
+                cfModValText.textContent = `${cfModLevel}% (Chủ yếu neutron nhanh)`;
+                cfModBadge.textContent = 'Ít làm chậm (Neutron nhanh)';
+            } else if (cfModLevel < 70) {
+                cfModValText.textContent = `${cfModLevel}% (Neutron nhiệt hóa)`;
+                cfModBadge.textContent = 'Parafin / H₂O (Trung bình)';
+            } else {
+                cfModValText.textContent = `${cfModLevel}% (Nhiệt hóa mạnh)`;
+                cfModBadge.textContent = 'Polyetylen / H₂O (Cao)';
+            }
+        }
+
+        function setCfShield(type) {
+            cfShieldType = type;
+            const idleCls = 'px-3 py-2 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all';
+            shieldBpeBtn.className = type === 'bpe'
+                ? 'px-3 py-2 rounded-xl border border-actinide-teal bg-actinide/20 text-white font-bold text-xs transition-all'
+                : idleCls;
+            shieldCdBtn.className = type === 'cd'
+                ? 'px-3 py-2 rounded-xl border border-neutron-bright bg-neutron/20 text-white font-bold text-xs transition-all'
+                : idleCls;
+            shieldConcreteBtn.className = type === 'concrete'
+                ? 'px-3 py-2 rounded-xl border border-actinide-glow bg-actinide/20 text-white font-bold text-xs transition-all'
+                : idleCls;
+
+            if (type === 'bpe') {
+                cfShieldBadge.textContent = 'Polyetylen bor hóa';
+                cfShieldBadge.className = 'text-emerald-400';
+                cfNeutronDesc.innerHTML = 'Phân hạch tự phát của <strong class="text-neutron-bright font-mono">²⁵²Cf</strong> phát ra neutron nhanh (~2 MeV trung bình). Vùng <strong class="text-actinide-glow">chất làm chậm giàu hydro</strong> (parafin, nước, polyetylen) làm chậm neutron thành neutron nhiệt để tăng hiệu quả kích hoạt mẫu/đầu dò, còn <strong class="text-emerald-400">polyetylen bor hóa</strong> hấp thụ neutron nhiệt hiệu quả nhờ phản ứng <span class="font-mono text-slate-200">¹⁰B(n,α)⁷Li</span> ít tạo gamma thứ cấp năng lượng cao.';
+            } else if (type === 'cd') {
+                cfShieldBadge.textContent = 'Cadmi (Cd)';
+                cfShieldBadge.className = 'text-neutron-bright';
+                cfNeutronDesc.innerHTML = 'Khi kết hợp với chất làm chậm hydro, lá <strong class="text-neutron-bright">Cadmi (Cd)</strong> có tiết diện hấp thụ neutron nhiệt rất lớn ở vùng năng lượng thấp, thường dùng làm màn chắn/lọc neutron nhiệt trong phân tích kích hoạt neutron (NAA) và đo lường, nhưng tạo bức xạ gamma bắt neutron nên cần đi kèm che chắn gamma thích hợp.';
+            } else {
+                cfShieldBadge.textContent = 'Bê tông nặng';
+                cfShieldBadge.className = 'text-actinide-glow';
+                cfNeutronDesc.innerHTML = '<strong class="text-actinide-glow">Bê tông nặng</strong> kết hợp thành phần chứa hydro liên kết (nước kết tinh) để làm chậm neutron và khối lượng riêng lớn để suy giảm đồng thời <strong class="text-white">neutron và bức xạ gamma</strong> phát sinh từ nguồn <span class="font-mono text-neutron-bright">²⁵²Cf</span> cùng các sản phẩm phân hạch tự phát.';
+            }
+        }
+
+        cfModSlider.addEventListener('input', (e) => {
+            cfModLevel = parseInt(e.target.value, 10);
+            updateModLabel();
+        });
+
+        shieldBpeBtn.addEventListener('click', () => setCfShield('bpe'));
+        shieldCdBtn.addEventListener('click', () => setCfShield('cd'));
+        shieldConcreteBtn.addEventListener('click', () => setCfShield('concrete'));
+
+        function resizeCfNeutronCanvas() {
+            const rect = cfNeutronCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            cfNeutronCanvas.width = rect.width * dpr;
+            cfNeutronCanvas.height = rect.height * dpr;
+            cfNeutronCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawCfNeutronSimulation(timestamp) {
+            if (!lastCfNeutronTs) lastCfNeutronTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastCfNeutronTs) / 1000);
+            lastCfNeutronTs = timestamp;
+
+            if (!labPanelCfNeutron.classList.contains('hidden')) {
+                const width = cfNeutronCanvasBox.clientWidth;
+                const height = cfNeutronCanvasBox.clientHeight;
+                cfNeutronCtx.clearRect(0, 0, width, height);
+
+                const padX = 28;
+                const padT = 56;
+                const padB = 34;
+                const w = width - padX * 2;
+                const h = height - padT - padB;
+                const midY = padT + h / 2;
+
+                // Khối nguồn 252Cf bên trái
+                const srcX = padX + w * 0.13;
+                cfNeutronCtx.beginPath();
+                cfNeutronCtx.arc(srcX, midY, 24, 0, Math.PI * 2);
+                cfNeutronCtx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+                cfNeutronCtx.fill();
+                cfNeutronCtx.strokeStyle = '#fbbf24';
+                cfNeutronCtx.lineWidth = 2.2;
+                cfNeutronCtx.stroke();
+
+                cfNeutronCtx.fillStyle = '#ffffff';
+                cfNeutronCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                cfNeutronCtx.textAlign = 'center';
+                cfNeutronCtx.textBaseline = 'middle';
+                cfNeutronCtx.fillText('²⁵²Cf', srcX, midY);
+
+                // Vùng chất làm chậm ở giữa
+                const modX = padX + w * 0.36;
+                const modW = w * 0.22;
+                const modAlpha = 0.06 + (cfModLevel / 100) * 0.24;
+                cfNeutronCtx.fillStyle = `rgba(34, 211, 238, ${modAlpha})`;
+                cfNeutronCtx.strokeStyle = 'rgba(103, 232, 249, 0.45)';
+                cfNeutronCtx.lineWidth = 1.5;
+                cfNeutronCtx.beginPath();
+                cfNeutronCtx.roundRect(modX, padT + 18, modW, h - 36, 10);
+                cfNeutronCtx.fill();
+                cfNeutronCtx.stroke();
+
+                cfNeutronCtx.fillStyle = '#67e8f9';
+                cfNeutronCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                cfNeutronCtx.fillText('LÀM CHẬM', modX + modW / 2, padT + 32);
+
+                // Mẫu / Đầu dò NAA
+                const detX = padX + w * 0.67;
+                cfNeutronCtx.fillStyle = 'rgba(168, 85, 247, 0.18)';
+                cfNeutronCtx.strokeStyle = '#c084fc';
+                cfNeutronCtx.lineWidth = 1.6;
+                cfNeutronCtx.beginPath();
+                cfNeutronCtx.roundRect(detX - 22, midY - 34, 44, 68, 10);
+                cfNeutronCtx.fill();
+                cfNeutronCtx.stroke();
+
+                cfNeutronCtx.fillStyle = '#f3e8ff';
+                cfNeutronCtx.font = 'bold 9px "JetBrains Mono", monospace';
+                cfNeutronCtx.fillText('MẪU /', detX, midY - 6);
+                cfNeutronCtx.fillText('NAA', detX, midY + 7);
+
+                // Lớp che chắn bên phải
+                const shX = padX + w * 0.84;
+                const shW = w * 0.12;
+                const shColor = cfShieldType === 'bpe'
+                    ? 'rgba(52, 211, 153, 0.24)'
+                    : (cfShieldType === 'cd' ? 'rgba(251, 191, 36, 0.24)' : 'rgba(148, 163, 184, 0.28)');
+                const shStroke = cfShieldType === 'bpe'
+                    ? '#34d399'
+                    : (cfShieldType === 'cd' ? '#fbbf24' : '#cbd5e1');
+
+                cfNeutronCtx.fillStyle = shColor;
+                cfNeutronCtx.strokeStyle = shStroke;
+                cfNeutronCtx.lineWidth = 2;
+                cfNeutronCtx.beginPath();
+                cfNeutronCtx.roundRect(shX, padT + 18, shW, h - 36, 10);
+                cfNeutronCtx.fill();
+                cfNeutronCtx.stroke();
+
+                cfNeutronCtx.fillStyle = '#ffffff';
+                cfNeutronCtx.font = 'bold 9px "JetBrains Mono", monospace';
+                cfNeutronCtx.fillText(
+                    cfShieldType === 'bpe' ? 'B-PE' : (cfShieldType === 'cd' ? 'Cd' : 'BÊ TÔNG'),
+                    shX + shW / 2,
+                    padT + 32
+                );
+
+                // Cập nhật và vẽ các hạt neutron
+                simNeutrons.forEach(n => {
+                    n.progress += n.speed * dt;
+                    if (n.progress > 1) {
+                        n.progress = 0;
+                        n.thermalized = false;
+                    }
+
+                    if (n.progress > 0.42 && Math.random() < (cfModLevel / 100) * 0.14) {
+                        n.thermalized = true;
+                    }
+
+                    const px = srcX + 18 + n.progress * (w * 0.78);
+                    const waveY = n.thermalized
+                        ? Math.sin(timestamp * 0.012 + n.progress * 14) * 14
+                        : n.spreadY * (h * 0.36);
+                    const py = midY + waveY;
+
+                    // Làm mờ khi đi qua lớp che chắn
+                    const pastShield = n.progress > 0.78;
+                    const alpha = pastShield ? 0.25 : 0.95;
+
+                    cfNeutronCtx.beginPath();
+                    cfNeutronCtx.arc(px, py, n.thermalized ? 3.8 : 4.4, 0, Math.PI * 2);
+                    cfNeutronCtx.fillStyle = n.thermalized
+                        ? `rgba(103, 232, 249, ${alpha})`
+                        : `rgba(251, 191, 36, ${alpha})`;
+                    cfNeutronCtx.fill();
+                });
+
+                cfNeutronCtx.fillStyle = '#94a3b8';
+                cfNeutronCtx.font = '11px "Inter", sans-serif';
+                cfNeutronCtx.textAlign = 'center';
+                cfNeutronCtx.fillText('Vàng: Neutron nhanh từ ²⁵²Cf • Lục lam: Neutron đã làm chậm • Phải: Vùng che chắn', width / 2, height - 10);
+            }
+
+            requestAnimationFrame(drawCfNeutronSimulation);
+        }
+
+        // Xử lý thay đổi kích thước cửa sổ cho toàn bộ Canvas
+        window.addEventListener('resize', () => {
+            resizeAtomCanvas();
+            resizeCfDecayCanvas();
+            resizeCfNeutronCanvas();
+        });
+
+        // Khởi chạy toàn bộ trang web & mô phỏng sau khi tải trang
+        window.onload = function () {
+            renderCfShellGrid();
+            syncCfNucleusUI();
+            setCfDecayIsotope('252Cf');
+            updateModLabel();
+            setCfShield('bpe');
+
+            resizeAtomCanvas();
+            resizeCfDecayCanvas();
+            resizeCfNeutronCanvas();
+
+            requestAnimationFrame(drawAtom);
+            requestAnimationFrame(drawCfNeutronSimulation);
+        };
+    </script>
+</body>
+</html>
